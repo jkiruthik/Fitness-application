@@ -1,7 +1,7 @@
 import React from "react";
 import { ScrollView, StyleSheet, Text, View } from "react-native";
 import StatCard from "../Components/StatCard";
-import { cohortRetention, retentionDrivers, retentionOverview } from "../data/retentionDashboardData";
+import { cohortRetention, productRecommendations, retentionDrivers, retentionOverview } from "../data/retentionDashboardData";
 
 export default function AnalyticsScreen() {
   return (
@@ -22,6 +22,19 @@ export default function AnalyticsScreen() {
             <Text style={styles.cohortLabel}>{cohort.month}</Text>
             <View style={styles.track}><View style={[styles.bar, { width: `${cohort.rate}%` }]} /></View>
             <Text style={styles.rate}>{cohort.rate.toFixed(1)}%</Text>
+          </View>
+        ))}
+      </View>
+
+      <View style={styles.section}>
+        <Text style={styles.sectionTitle}>Recommended experiments</Text>
+        {productRecommendations.map((recommendation) => (
+          <View key={recommendation.title} style={styles.recommendationRow}>
+            <Text style={styles.priority}>{recommendation.priority}</Text>
+            <View style={styles.recommendationText}>
+              <Text style={styles.driverName}>{recommendation.title}</Text>
+              <Text style={styles.metric}>Measure: {recommendation.metric}</Text>
+            </View>
           </View>
         ))}
       </View>
@@ -58,5 +71,9 @@ const styles = StyleSheet.create({
   lift: { fontSize: 14, fontWeight: "700" },
   positive: { color: "#07835E" },
   negative: { color: "#C2410C" },
+  recommendationRow: { alignItems: "center", borderTopColor: "#EDF0F5", borderTopWidth: 1, flexDirection: "row", paddingVertical: 11 },
+  priority: { backgroundColor: "#E9F0FF", borderRadius: 6, color: "#216EFD", fontSize: 12, fontWeight: "700", overflow: "hidden", paddingHorizontal: 7, paddingVertical: 4 },
+  recommendationText: { flex: 1, marginLeft: 10 },
+  metric: { color: "#697386", fontSize: 12, marginTop: 3 },
   disclaimer: { color: "#697386", fontSize: 12, lineHeight: 18, marginTop: 18 },
 });

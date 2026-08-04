@@ -16,6 +16,7 @@ const screens = {
 
 export default function App() {
   const [activeScreen, setActiveScreen] = useState("Home");
+  const [isWorkoutComplete, setIsWorkoutComplete] = useState(false);
   const Screen = screens[activeScreen];
 
   return (
@@ -23,7 +24,10 @@ export default function App() {
       <StatusBar barStyle="dark-content" />
       <ExpoStatusBar style="dark" />
       <View style={styles.content}>
-        <Screen />
+        <Screen
+          isWorkoutComplete={isWorkoutComplete}
+          onCompleteWorkout={() => setIsWorkoutComplete(true)}
+        />
       </View>
       <BottomNavigation activeScreen={activeScreen} onChange={setActiveScreen} />
     </SafeAreaView>

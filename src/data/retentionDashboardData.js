@@ -17,3 +17,9 @@ export const retentionDrivers = [
   { name: "Current streak ≥ 7 days", lift: "+41.7pp", direction: "positive" },
   { name: "Used discount", lift: "-29.8pp", direction: "negative" },
 ];
+
+export const productRecommendations = [
+  { priority: "P0", title: "Streak-recovery nudge", metric: "7-day return rate" },
+  { priority: "P0", title: "Weekly workout-goal reminder", metric: "D30 active rate" },
+  { priority: "P1", title: "Renewal-value reminder", metric: "Renewal rate" },
+];
