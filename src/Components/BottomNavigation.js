@@ -1,5 +1,6 @@
 import React from "react";
 import { Pressable, StyleSheet, Text, View } from "react-native";
+import { useTheme } from "../theme";
 
 const items = [
   { label: "Home", icon: "⌂" },
@@ -9,8 +10,9 @@ const items = [
 ];
 
 export default function BottomNavigation({ activeScreen, onChange }) {
+  const { colors } = useTheme();
   return (
-    <View style={styles.container}>
+    <View style={[styles.container, { backgroundColor: colors.surface, borderTopColor: colors.border }]}>
       {items.map((item) => {
         const isActive = item.label === activeScreen;
         return (
@@ -21,8 +23,8 @@ export default function BottomNavigation({ activeScreen, onChange }) {
             onPress={() => onChange(item.label)}
             style={styles.item}
           >
-            <Text style={[styles.icon, isActive && styles.active]}>{item.icon}</Text>
-            <Text style={[styles.label, isActive && styles.active]}>{item.label}</Text>
+            <Text style={[styles.icon, { color: colors.subtle }, isActive && { color: colors.primary }]}>{item.icon}</Text>
+            <Text style={[styles.label, { color: colors.subtle }, isActive && { color: colors.primary }]}>{item.label}</Text>
           </Pressable>
         );
       })}
@@ -33,8 +35,6 @@ export default function BottomNavigation({ activeScreen, onChange }) {
 const styles = StyleSheet.create({
   container: {
     alignItems: "center",
-    backgroundColor: "#FFFFFF",
-    borderTopColor: "#E7EAF0",
     borderTopWidth: 1,
     flexDirection: "row",
     justifyContent: "space-around",
@@ -42,7 +42,6 @@ const styles = StyleSheet.create({
     paddingTop: 8,
   },
   item: { alignItems: "center", minWidth: 60 },
-  icon: { color: "#99A1B3", fontSize: 20, lineHeight: 22 },
-  label: { color: "#99A1B3", fontSize: 11, marginTop: 2 },
-  active: { color: "#216EFD", fontWeight: "700" },
+  icon: { fontSize: 20, lineHeight: 22 },
+  label: { fontSize: 11, marginTop: 2 },
 });
