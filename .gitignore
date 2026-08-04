@@ -1,6 +1,9 @@
-node_modules/
+artifacts/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.streamlit/secrets.toml
+.venv/
 .expo/
+node_modules/
 dist/
-web-build/
-npm-debug.log*
-.DS_Store
