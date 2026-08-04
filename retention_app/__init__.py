@@ -1,0 +1,1 @@
+"""Fitness retention analytics application."""
